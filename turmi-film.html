@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Turmi Film College</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;800;900&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{--bg:#0a0505;--red:#d2342f;--red2:#7f1717;--gold:#e6c98f;--ink:#f6efe6;--mute:#b8aca0;--line:rgba(246,239,230,.13);--glass:rgba(255,255,255,.055);--gb:rgba(246,239,230,.16);--fd:'Fraunces',Georgia,serif;--fb:'Inter',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#f4f0ec;--gold:#8b642f;--ink:#241d1a;--mute:#746963;--line:rgba(36,29,26,.14);--glass:rgba(255,255,255,.62);--gb:rgba(36,29,26,.18)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(10,5,5,.85);z-index:90}
+:root[data-theme="light"] body::before{background:rgba(244,240,236,.92)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+section{padding:110px 0}
+h1,h2,h3{font-family:var(--fd);font-weight:700;letter-spacing:-.01em}
+.eyebrow{display:block;text-align:center;color:var(--gold);font-size:.9rem;margin-bottom:12px}
+.head{text-align:center;max-width:580px;margin:0 auto 56px}
+.head h2{font-size:clamp(2rem,3.6vw,2.8rem);margin-bottom:14px}.head p{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 28px;border-radius:999px;font:600 .92rem var(--fb);border:1px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;color:#fff}
+.btn.p{background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 10px 30px -10px rgba(210,52,47,.85)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 16px 34px -10px rgba(210,52,47,1)}
+.btn.g{background:var(--glass);border-color:var(--gb);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn.g:hover{background:rgba(255,255,255,.12)}
+/* NAV: logo left, links centered, globe + register right */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:80;background:rgba(10,5,5,.68);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border-block:1px solid var(--line)}
+:root[data-theme="light"] header{background:rgba(244,240,236,.82)}
+nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:70px;max-width:1200px;margin:0 auto;padding:0 28px}
+.logo{font:700 1.2rem var(--fd)}.logo i{color:var(--red);font-style:normal}
+.links{display:flex;gap:36px;list-style:none}
+.links a{position:relative;display:block;font-size:.9rem;color:var(--mute);transition:color .2s}.links a:hover,.links a[aria-current="page"]{color:var(--ink)}
+.links a::after{content:"";position:absolute;right:0;bottom:-7px;left:0;height:2px;border-radius:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.links a[aria-current="page"]::after{transform:scaleX(1)}
+.nr{display:flex;align-items:center;justify-content:flex-end;gap:18px}
+.ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--gb);background:var(--glass);display:grid;place-items:center;color:var(--ink);cursor:pointer}
+.ib:hover{background:var(--gb)}
+.nr .btn{padding:10px 22px}
+svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* HERO: centered text, half lens blended behind it */
+.hero{position:relative;min-height:calc(100svh - 70px);display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 20px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(34% 52% at 70% 52%,rgba(210,52,47,.28),transparent 70%),radial-gradient(50% 40% at 50% 100%,rgba(127,23,23,.3),transparent 70%)}
+.lensw{order:2;position:relative;z-index:1;flex:none;width:clamp(320px,36vw,460px);aspect-ratio:1;margin-left:clamp(-140px,-8vw,-50px);transform:translateY(-10vh);-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 44%,#000 62%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,transparent 44%,#000 62%,#000 100%)}
+.lens{position:absolute;z-index:1;top:50%;left:50%;width:95%;height:95%;transform:translate(-50%,-50%)}
+.lens img{width:100%;height:100%;display:block;transform-origin:center;animation:spin 12s linear infinite}
+.frame{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:contain;transform-origin:center;animation:spin 36s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1{ right:-150px; font:900 clamp(3rem,6.5vw,5.4rem)/.98 var(--fb);letter-spacing:-.04em;text-transform:uppercase;text-shadow:0 6px 50px rgba(0,0,0,.7)}
+.hero h1 span{color:var(--red)}
+.hero .sub{margin-top:22px;  right:-150px; font-size:clamp(1.1rem,2vw,1.4rem);letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 2px 20px rgba(0,0,0,.8)}
+.cta{position:absolute;left:clamp(28px,7vw,84px);bottom:100px;margin:0;display:flex;gap:29px;justify-content:flex-start;flex-wrap:wrap}
+.hero .cta .btn{min-height:57px;padding:0 33px;font-size:.9rem;text-transform:uppercase}
+.hero>div:not(.lensw){z-index:2}
+.hero>div>h1,.hero>div>.sub{position:relative;top:-10vh;z-index:2;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero>div>.cta{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .sub{animation-delay:.15s}.hero .cta{animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+/* WHY US */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.orbit{position:relative;width:min(100%,430px);aspect-ratio:1;margin:34px auto}
+.ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(246,239,230,.55);box-shadow:0 0 50px rgba(210,52,47,.12),inset 0 0 50px rgba(210,52,47,.08)}
+.core{position:absolute;inset:15%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px}
+.core h3{font-size:clamp(1.5rem,3.4vw,2rem);margin-bottom:10px}.core p{font-size:.8rem;color:var(--mute);line-height:1.5}
+.sat{position:absolute;inset:0;animation:spin 30s linear infinite;animation-delay:var(--d)}
+.chip{position:absolute;top:50%;left:100%;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:rgba(20,8,8,.7);border:1px solid var(--gb);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;color:var(--gold);box-shadow:0 10px 30px -8px #000,0 0 24px rgba(210,52,47,.2);animation:spin 30s linear infinite reverse;animation-delay:var(--d)}
+:root[data-theme="light"] .chip{background:rgba(255,250,246,.86);box-shadow:0 10px 30px -8px rgba(45,30,22,.28),0 0 24px rgba(210,52,47,.12)}
+.chip svg.ic{width:25px;height:25px}
+/* video window */
+.vwin{border-radius:22px;border:1px solid var(--gb);background:#150909;padding:10px;box-shadow:0 30px 80px -30px #000,0 0 60px rgba(210,52,47,.12)}
+:root[data-theme="light"] .vwin{background:#e8dfd8;box-shadow:0 30px 80px -30px rgba(45,30,22,.32),0 0 60px rgba(210,52,47,.1)}
+.vtop{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 10px}
+.vtop b{width:70px;height:10px;border-radius:6px;background:rgba(246,239,230,.18)}.vtop span{display:flex;gap:10px;color:var(--mute)}
+.vtop svg{width:14px;height:14px}
+.screen{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;cursor:pointer}
+.screen svg.sc{width:100%;height:100%;display:block}
+.bigplay{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .3s}
+.bigplay i{width:70px;height:70px;border-radius:50%;background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;place-items:center}
+.bigplay svg{width:24px;height:24px;fill:#fff;margin-left:3px}
+.playing .bigplay{opacity:0}
+.vbar{display:flex;align-items:center;gap:12px;padding:12px 8px 4px;font-size:.75rem;color:var(--mute)}
+.vbar button{background:none;border:0;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.vbar .ic{width:16px;height:16px}
+.prog{flex:1;height:4px;border-radius:4px;background:rgba(246,239,230,.2);position:relative}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:27%;border-radius:4px;background:var(--red)}
+.prog i::after{content:"";position:absolute;right:-5px;top:-3px;width:10px;height:10px;border-radius:50%;background:#fff}
+.laurels{display:flex;justify-content:center;gap:34px;margin-top:34px}
+.lw{text-align:center;color:var(--gold);font-size:.74rem}.lw svg{width:84px;height:84px;display:block;margin:0 auto 4px}
+/* TESTIMONIALS + NEWS thread */
+.tc{max-width:720px;margin:auto;text-align:center;background:var(--glass);border:1px solid var(--gb);border-radius:24px;padding:46px 50px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.tc .fade,.thread .fade{transition:opacity .35s}
+.tc q{display:block;font:italic 500 1.2rem/1.6 var(--fd);quotes:none;margin-bottom:26px}
+.who{display:flex;align-items:center;justify-content:center;gap:14px}
+.av{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--red2));display:grid;place-items:center;font-weight:600;border:1px solid var(--gold);flex:none}
+.who div{text-align:left}.who small{display:block;color:var(--mute);font-size:.8rem}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:28px}
+.dots button{width:9px;height:9px;border-radius:9px;border:0;background:rgba(246,239,230,.2);cursor:pointer;transition:.3s}.dots button.on{width:28px;background:var(--red)}
+.thread{max-width:720px;margin:auto}
+.msg{display:flex;gap:16px;align-items:flex-start}
+.msg .av{width:46px;height:46px;color:var(--gold)}.msg .av svg{width:20px;height:20px}
+.bub{flex:1;background:var(--glass);border:1px solid var(--gb);border-radius:4px 22px 22px 22px;padding:20px 24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.bub header{all:unset;display:flex;gap:10px;align-items:baseline;margin-bottom:6px;font-size:.85rem}.bub header small{color:var(--mute)}
+.bub h3{font-size:1.1rem;margin-bottom:6px}.bub p{color:var(--mute);font-size:.94rem}
+/* STATS */
+.stats{border-block:1px solid var(--line);padding:70px 0;background:linear-gradient(180deg,rgba(127,23,23,.1),transparent)}
+.stats .wrap{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.stats b{display:block;font:700 clamp(2.4rem,5vw,3.6rem) var(--fd);background:linear-gradient(135deg,var(--ink),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{color:var(--mute);font-size:.9rem}
+/* GALLERY mosaic as in sketch */
+.gal{display:grid;grid-template-columns:1fr 1.4fr 1.4fr 1fr;grid-template-rows:200px 200px;gap:16px}
+.gi{overflow:hidden;border-radius:16px;border:1px solid var(--line);background:repeating-linear-gradient(135deg,rgba(246,239,230,.04) 0 2px,transparent 2px 16px),linear-gradient(145deg,#220e0e,#0f0707);display:grid;place-items:center;transition:border-color .3s,transform .3s}
+:root[data-theme="light"] .gi{background:repeating-linear-gradient(135deg,rgba(36,29,26,.04) 0 2px,transparent 2px 16px),linear-gradient(145deg,#fffaf6,#e9e1da)}
+.gi:hover{border-color:rgba(230,201,143,.55);transform:scale(1.015)}
+.gi img{display:block;width:100%;height:100%;object-fit:cover}
+.g1{grid-row:1/3}.g4{grid-column:2/4;grid-row:2}.g5{grid-column:4;grid-row:1/3;align-self:center;height:240px}
+.gallery-link{text-align:center;margin-top:28px}
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:70px 0 28px;background:linear-gradient(0deg,rgba(127,23,23,.16),transparent)}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:50px}
+.fg p{color:var(--mute);font-size:.9rem;margin-top:12px;max-width:250px}
+.fg h4{font-size:.9rem;margin-bottom:16px}.fg li{list-style:none;margin-bottom:10px}.fg li a{color:var(--mute);font-size:.88rem;transition:color .2s}.fg li a:hover{color:var(--gold)}
+.fb{border-top:1px solid var(--line);padding-top:24px;color:var(--mute);font-size:.8rem;text-align:center}
+@media(max-width:900px){
+ nav{grid-template-columns:1fr auto}.links{display:none}
+ .why{grid-template-columns:1fr}
+ .hero{flex-direction:column}.hero h1,.hero .sub{right:auto}.lensw{margin:-120px 0 -70px;width:min(88vw,390px);-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 44%,#000 62%,#000 100%);mask-image:linear-gradient(180deg,transparent 0%,transparent 44%,#000 62%,#000 100%)}.hero .cta{position:relative;left:auto;bottom:auto;margin-top:38px;justify-content:center}
+ .fg{grid-template-columns:1fr 1fr}
+}
+@media(max-width:620px){
+ section{padding:80px 0}.wrap,nav{padding:0 20px}
+ .stats .wrap{grid-template-columns:1fr;gap:28px}
+ .gal{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:150px}
+ .g1,.g5{grid-row:auto;height:auto;align-self:stretch}.g4{grid-column:span 2;grid-row:auto}.g5{grid-column:auto}
+ .tc{padding:34px 22px}.fg{grid-template-columns:1fr}.laurels{gap:16px}.lw svg{width:68px;height:68px}
+ .chip{width:73px;height:73px;margin:-36.5px 0 0 -36.5px}.chip svg.ic{width:25px;height:25px}.orbit{width:min(100%,320px)}
+ .msg .av{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+:root{--bg:#0a0505;--red:#d2342f;--red2:#7f1717;--gold:#e6c98f;--ink:#f6efe6;--mute:#b8aca0;--line:rgba(246,239,230,.13);--glass:rgba(255,255,255,.055);--gb:rgba(246,239,230,.16);--fd:'Fraunces',Georgia,serif;--fb:'Inter',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#f4f0ec;--gold:#8b642f;--ink:#241d1a;--mute:#746963;--line:rgba(36,29,26,.14);--glass:rgba(255,255,255,.62);--gb:rgba(36,29,26,.18)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--fb);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(10,5,5,.85);z-index:90}
+:root[data-theme="light"] body::before{background:rgba(244,240,236,.92)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:80;background:rgba(10,5,5,.68);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border-block:1px solid var(--line)}
+:root[data-theme="light"] header{background:rgba(244,240,236,.82)}
+nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:70px;max-width:1200px;margin:0 auto;padding:0 28px}
+.logo{font:700 1.2rem var(--fd)}.logo i{color:var(--red);font-style:normal}
+.links{display:flex;gap:36px;list-style:none}
+.links a{font-size:.9rem;color:var(--mute);transition:color .2s}.links a:hover,.links a[aria-current="page"]{color:var(--ink)}
+.nr{display:flex;align-items:center;justify-content:flex-end;gap:18px}
+.ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--gb);background:var(--glass);display:grid;place-items:center;color:var(--ink);cursor:pointer}
+svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 22px;border-radius:999px;font:600 .92rem var(--fb);color:#fff;background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 10px 30px -10px rgba(210,52,47,.65);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+main{max-width:1200px;margin:0 auto;padding:96px 28px 112px}
+.intro{max-width:680px;margin:0 auto 54px;text-align:center}
+.eyebrow{display:block;color:var(--gold);font-size:.9rem;margin-bottom:12px}
+h1,h2{font-family:var(--fd);font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(2.5rem,5vw,4.2rem);line-height:1.05;margin-bottom:16px}
+.intro p{color:var(--mute);font-size:1.05rem}
+.courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.course{position:relative;display:flex;flex-direction:column;min-height:390px;padding:24px;border:1px solid var(--gb);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));overflow:hidden}
+:root[data-theme="light"] .course{background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,255,255,.4))}
+.course::after{content:"";position:absolute;width:220px;height:220px;right:-110px;bottom:-130px;border-radius:50%;background:radial-gradient(circle,rgba(210,52,47,.2),transparent 70%);pointer-events:none}
+.course>*{position:relative;z-index:1}
+.course-art{display:block;width:100%;height:auto;aspect-ratio:600/260;margin-bottom:22px;border:1px solid var(--gb);border-radius:14px;background:#120a0a}
+.course-art .line{fill:none;stroke:#f6efe6;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.course-art .accent{fill:var(--red)}
+.course-art .gold{fill:var(--gold)}
+.course-number{color:var(--gold);font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.course h2{font-size:clamp(1.5rem,2.4vw,2rem);margin:12px 0 10px}
+.course p{max-width:480px;color:var(--mute);margin-bottom:20px;flex:1}
+.course .enroll{align-self:flex-start}
+footer{border-top:1px solid var(--line);padding:26px 28px;text-align:center;color:var(--mute);font-size:.85rem}
+@media(max-width:900px){nav{grid-template-columns:1fr auto}.links{display:none}}
+@media(max-width:620px){nav{padding:0 20px}.nr{gap:10px}.nr .btn{padding:9px 14px;font-size:.8rem}main{padding:70px 20px 82px}.intro{margin-bottom:36px}.courses{grid-template-columns:1fr;gap:14px}.course{min-height:0;padding:20px}.course-art{margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+
+:root{--bg:#0a0505;--red:#d2342f;--red2:#7f1717;--gold:#e6c98f;--ink:#f6efe6;--mute:#b8aca0;--line:rgba(246,239,230,.13);--glass:rgba(255,255,255,.055);--gb:rgba(246,239,230,.16);--fd:'Fraunces',Georgia,serif;--fb:'Inter',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#f4f0ec;--gold:#8b642f;--ink:#241d1a;--mute:#746963;--line:rgba(36,29,26,.14);--glass:rgba(255,255,255,.62);--gb:rgba(36,29,26,.18)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--fb);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(10,5,5,.85);z-index:90}
+:root[data-theme="light"] body::before{background:rgba(244,240,236,.92)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:80;background:rgba(10,5,5,.68);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border-block:1px solid var(--line)}
+:root[data-theme="light"] header{background:rgba(244,240,236,.82)}
+nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:70px;max-width:1200px;margin:0 auto;padding:0 28px}
+.logo{font:700 1.2rem var(--fd)}.logo i{color:var(--red);font-style:normal}
+.links{display:flex;gap:36px;list-style:none}
+.links a{font-size:.9rem;color:var(--mute);transition:color .2s}.links a:hover,.links a[aria-current="page"]{color:var(--ink)}
+.nr{display:flex;align-items:center;justify-content:flex-end;gap:18px}
+.ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--gb);background:var(--glass);display:grid;place-items:center;color:var(--ink);cursor:pointer}
+svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 22px;border-radius:999px;font:600 .92rem var(--fb);color:#fff;background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 10px 30px -10px rgba(210,52,47,.65);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+main{max-width:1200px;margin:0 auto;padding:96px 28px 112px}
+.intro{max-width:760px;margin:0 auto 62px;text-align:center}
+.eyebrow{display:block;color:var(--gold);font-size:.9rem;margin-bottom:12px}
+h1,h2{font-family:var(--fd);font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(2.5rem,5vw,4.2rem);line-height:1.05;margin-bottom:18px}
+.intro p{max-width:640px;margin:auto;color:var(--mute);font-size:1.08rem}
+.story{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start;padding:42px;border:1px solid var(--gb);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.02))}
+:root[data-theme="light"] .story{background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,255,255,.4))}
+.story-label{color:var(--gold);font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.story h2{margin-top:14px;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15}
+.story-copy p{color:var(--mute);margin-bottom:16px}.story-copy p:last-child{margin-bottom:0}
+.approach{padding-top:76px}
+.approach-head{text-align:center;margin:0 auto 34px}
+.approach-head h2{font-size:clamp(1.9rem,3.5vw,2.7rem)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pillar{padding:28px;border:1px solid var(--gb);border-radius:18px;background:var(--glass)}
+.pillar span{color:var(--red);font-size:.8rem;font-weight:700;letter-spacing:.12em}
+.pillar h3{margin:12px 0 8px;font:700 1.35rem var(--fd)}
+.pillar p{color:var(--mute);font-size:.94rem}
+.cta{display:flex;justify-content:center;margin-top:42px}
+footer{border-top:1px solid var(--line);padding:26px 28px;text-align:center;color:var(--mute);font-size:.85rem}
+@media(max-width:900px){nav{grid-template-columns:1fr auto}.links{display:none}.story{grid-template-columns:1fr;gap:22px}}
+@media(max-width:620px){nav{padding:0 20px}.nr{gap:10px}.nr .btn{padding:9px 14px;font-size:.8rem}main{padding:70px 20px 82px}.intro{margin-bottom:40px}.story{padding:26px;border-radius:18px}.approach{padding-top:54px}.pillars{grid-template-columns:1fr;gap:14px}.pillar{padding:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+
+:root{--bg:#0a0505;--red:#d2342f;--red2:#7f1717;--gold:#e6c98f;--ink:#f6efe6;--mute:#b8aca0;--line:rgba(246,239,230,.13);--glass:rgba(255,255,255,.055);--gb:rgba(246,239,230,.16);--fd:'Fraunces',Georgia,serif;--fb:'Inter',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#f4f0ec;--gold:#8b642f;--ink:#241d1a;--mute:#746963;--line:rgba(36,29,26,.14);--glass:rgba(255,255,255,.62);--gb:rgba(36,29,26,.18)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--fb);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(10,5,5,.85);z-index:90}
+:root[data-theme="light"] body::before{background:rgba(244,240,236,.92)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:80;background:rgba(10,5,5,.68);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border-block:1px solid var(--line)}
+:root[data-theme="light"] header{background:rgba(244,240,236,.82)}
+nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:70px;max-width:1200px;margin:0 auto;padding:0 28px}
+.logo{font:700 1.2rem var(--fd)}.logo i{color:var(--red);font-style:normal}
+.links{display:flex;gap:36px;list-style:none}
+.links a{font-size:.9rem;color:var(--mute);transition:color .2s}.links a:hover,.links a[aria-current="page"]{color:var(--ink)}
+.nr{display:flex;align-items:center;justify-content:flex-end;gap:18px}
+.ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--gb);background:var(--glass);display:grid;place-items:center;color:var(--ink);cursor:pointer}
+svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 22px;border-radius:999px;font:600 .92rem var(--fb);color:#fff;background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 10px 30px -10px rgba(210,52,47,.65);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+main{max-width:1200px;margin:0 auto;padding:96px 28px 112px}
+.intro{max-width:700px;margin:0 auto 54px;text-align:center}
+.eyebrow{display:block;color:var(--gold);font-size:.9rem;margin-bottom:12px}
+h1{font:700 clamp(2.5rem,5vw,4.2rem)/1.05 var(--fd);letter-spacing:-.02em;margin-bottom:16px}
+.intro p{color:var(--mute);font-size:1.05rem}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.photo{position:relative;min-height:230px;overflow:hidden;border:1px solid var(--gb);border-radius:18px;background:radial-gradient(ellipse at 70% 30%,rgba(210,52,47,.2),transparent 42%),linear-gradient(145deg,#241111,#100909 70%)}
+.photo:nth-child(3n+2){background:radial-gradient(ellipse at 30% 70%,rgba(230,201,143,.12),transparent 45%),linear-gradient(145deg,#211515,#0e0909 72%)}
+.photo:nth-child(3n){background:radial-gradient(ellipse at 65% 65%,rgba(55,94,112,.2),transparent 42%),linear-gradient(145deg,#11191c,#0b0a0a 72%)}
+:root[data-theme="light"] .photo{background:radial-gradient(ellipse at 70% 30%,rgba(210,52,47,.12),transparent 42%),linear-gradient(145deg,#fffaf6,#e9e1da 70%)}
+:root[data-theme="light"] .photo:nth-child(3n+2){background:radial-gradient(ellipse at 30% 70%,rgba(139,100,47,.12),transparent 45%),linear-gradient(145deg,#fffaf6,#e9e1da 72%)}
+:root[data-theme="light"] .photo:nth-child(3n){background:radial-gradient(ellipse at 65% 65%,rgba(55,94,112,.12),transparent 42%),linear-gradient(145deg,#f6f7f5,#e2e8e8 72%)}
+.photo img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.photo:hover img{transform:scale(1.04)}
+.photo::before{content:"";position:absolute;inset:12px;z-index:1;border:1px dashed var(--gb);border-radius:12px;pointer-events:none}
+.placeholder{position:relative;z-index:1}
+.placeholder svg{width:34px;height:34px;margin-bottom:12px;fill:none;stroke:var(--gold);stroke-width:1.4;opacity:.8}
+.placeholder span{display:block;color:var(--mute);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+footer{border-top:1px solid var(--line);padding:26px 28px;text-align:center;color:var(--mute);font-size:.85rem}
+@media(max-width:900px){nav{grid-template-columns:1fr auto}.links{display:none}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){nav{padding:0 20px}.nr{gap:10px}.nr .btn{padding:9px 14px;font-size:.8rem}main{padding:70px 20px 82px}.intro{margin-bottom:36px}.gallery{grid-template-columns:1fr;gap:14px}.photo{min-height:210px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+
+:root{--bg:#0a0505;--card:#150909;--red:#d2342f;--red2:#7f1717;--gold:#e6c98f;--ink:#f6efe6;--mute:#b8aca0;--line:rgba(246,239,230,.13);--glass:rgba(255,255,255,.055);--gb:rgba(246,239,230,.16);--fd:'Fraunces',Georgia,serif;--fb:'Inter',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#f4f0ec;--card:#e8dfd8;--gold:#8b642f;--ink:#241d1a;--mute:#746963;--line:rgba(36,29,26,.14);--glass:rgba(255,255,255,.62);--gb:rgba(36,29,26,.18)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--fb);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(10,5,5,.85);z-index:90}
+:root[data-theme="light"] body::before{background:rgba(244,240,236,.92)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:80;background:rgba(10,5,5,.68);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border-block:1px solid var(--line)}
+:root[data-theme="light"] header{background:rgba(244,240,236,.82)}
+nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:70px;max-width:1200px;margin:0 auto;padding:0 28px}
+.logo{font:700 1.2rem var(--fd)}.logo i{color:var(--red);font-style:normal}
+.links{display:flex;gap:36px;list-style:none}
+.links a{font-size:.9rem;color:var(--mute);transition:color .2s}.links a:hover,.links a[aria-current="page"]{color:var(--ink)}
+.nr{display:flex;align-items:center;justify-content:flex-end;gap:18px}
+.ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--gb);background:var(--glass);display:grid;place-items:center;color:var(--ink);cursor:pointer}
+.ib:hover{background:var(--gb)}
+svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 28px;border:1px solid transparent;border-radius:999px;font:600 .92rem var(--fb);color:#fff;background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 10px 30px -10px rgba(210,52,47,.85);cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px -10px rgba(210,52,47,1)}
+main{max-width:1120px;margin:0 auto;padding:36px 28px 64px}
+.steps{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:980px;margin:0 auto 38px;list-style:none}
+.steps::before{content:"";position:absolute;top:23px;left:8.3%;right:8.3%;height:3px;background:var(--line)}
+.step{position:relative;z-index:1;display:grid;justify-items:center;gap:7px;text-align:center;color:var(--mute)}
+.step-number{display:grid;place-items:center;width:46px;height:46px;border:2px solid var(--line);border-radius:50%;background:var(--card);font-weight:800}
+.step-label{font-size:.76rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.step.is-current{color:var(--red)}
+.step.is-current .step-number{border-color:var(--red);box-shadow:0 0 0 7px rgba(210,52,47,.12)}
+.step.is-done .step-number{border-color:var(--red);background:var(--red);color:#fff}
+.step.is-done .step-label{color:var(--red)}
+.reg-card,.conf-card{background:var(--glass);border:1px solid var(--gb);border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.24);padding:40px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.form-step{min-width:0;border:0;padding:0 0 24px}
+.form-step[hidden]{display:none}
+.form-step legend{padding:0 4px;color:var(--red);font-size:1.35rem;font-weight:800}
+.step-hint{margin:0 0 24px;color:var(--mute)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.field{min-width:0}
+.field--full{grid-column:1/-1}
+.field>label,.field-label{display:block;margin-bottom:8px;font-size:.88rem;font-weight:700}
+.req{color:var(--red)}
+.field input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),.field select,.field textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--gb);border-radius:10px;background:var(--glass);color:var(--ink);font:500 1rem var(--fb)}
+.field textarea{min-height:105px;resize:vertical}
+.field input:disabled{background:var(--bg);color:var(--mute)}
+.radio-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.radio-pill{position:relative;display:block}
+.radio-pill input{position:absolute;opacity:0;inset:0}
+.radio-pill span{display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px;border:1px solid var(--gb);border-radius:9px;background:var(--glass);text-align:center;font-size:.84rem;font-weight:700;cursor:pointer}
+.radio-pill input:checked+span{border-color:var(--red);background:rgba(210,52,47,.1);color:var(--red)}
+.radio-pill input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.file-drop{display:block;padding:14px;border:2px dashed var(--gb);border-radius:10px;background:var(--glass)}
+.file-drop input{width:100%;font-size:.84rem}
+.file-drop input::file-selector-button{margin-right:12px;padding:8px 12px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;font-weight:700;cursor:pointer}
+.error-msg{display:block;min-height:1.2em;margin-top:4px;color:var(--red);font-size:.78rem;font-weight:700}
+.has-error input,.has-error select,.has-error textarea,.has-error .radio-pill span,.has-error .file-drop{border-color:var(--red)}
+.form-nav{display:flex;justify-content:space-between;gap:16px;margin-top:32px;padding-top:28px;border-top:1px dashed var(--line)}
+.btn-outline{border:1px solid var(--gb);background:var(--glass);box-shadow:none;color:var(--ink);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn[hidden]{display:none}
+.review-box,.conf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;padding:18px;border:1px solid var(--gb);border-radius:12px;background:var(--glass)}
+.review-box>div,.conf-grid>div{display:grid;grid-template-columns:minmax(90px,120px) minmax(0,1fr);gap:10px;padding-bottom:8px;border-bottom:1px dashed var(--line);overflow-wrap:anywhere}
+.review-box dt,.conf-grid dt{color:var(--mute);font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.review-box dd,.conf-grid dd{font-size:.86rem;font-weight:700}
+.terms{margin-top:20px}
+.terms .radio-pill span{justify-content:flex-start;text-align:left}
+.local-note{margin-top:16px;padding:14px 16px;border-radius:10px;background:rgba(230,201,143,.12);color:var(--mute);font-size:.88rem}
+.confirmation[hidden]{display:none}
+.confirmation:not([hidden]){display:block}
+.conf-card{max-width:820px;margin:0 auto;text-align:center}
+.conf-icon{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 14px;border-radius:50%;background:var(--red);color:#fff;font-size:1.8rem}
+.conf-card h1{margin-bottom:10px}
+.conf-lead{max-width:620px;margin:0 auto 22px;color:var(--mute)}
+.reg-number{display:inline-block;margin-bottom:24px;padding:12px 18px;border:1px dashed var(--red);border-radius:10px;color:var(--red);font-weight:800}
+.conf-grid{text-align:left}
+.conf-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:24px}
+footer{border-top:1px solid var(--line);padding:26px 28px;text-align:center;color:var(--mute);font-size:.85rem}
+@media(max-width:900px){nav{grid-template-columns:1fr auto}.links{display:none}.step-label{font-size:.64rem}.reg-card,.conf-card{padding:30px}}
+@media(max-width:620px){nav{padding:0 16px}.nr{gap:8px}.nr .btn{padding:9px 12px;font-size:.76rem}main{padding:30px 14px 50px}.steps{margin-bottom:24px}.steps::before{top:18px}.step{gap:6px}.step-number{width:36px;height:36px;font-size:.84rem}.step-label{font-size:.52rem;letter-spacing:0}.reg-card,.conf-card{padding:22px 16px;border-radius:14px}.form-step legend{font-size:1.08rem}.step-hint{font-size:.88rem}.form-grid{grid-template-columns:1fr;gap:12px}.field--full{grid-column:auto}.radio-row{grid-template-columns:1fr}.form-nav{margin-top:20px;padding-top:18px}.btn{padding:12px 16px}.review-box,.conf-grid{grid-template-columns:1fr;padding:14px}.review-box>div,.conf-grid>div{grid-template-columns:100px minmax(0,1fr)}.conf-actions .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+.page-view[hidden]{display:none!important}
+main.route-main{max-width:1200px;margin:0 auto;padding:96px 28px 112px}
+main#courses-view{max-width:1200px;padding:96px 28px 112px}
+main#about-view{max-width:1200px;padding:96px 28px 112px}
+main#gallery-view{max-width:1200px;padding:96px 28px 112px}
+main#admission-view{max-width:1120px;padding:36px 28px 64px}
+#courses-view .intro{max-width:680px;margin:0 auto 54px;text-align:center}
+#about-view .intro{max-width:760px;margin:0 auto 62px;text-align:center}
+#gallery-view .intro{max-width:700px;margin:0 auto 54px;text-align:center}
+#about-view section,#admission-view .confirmation{padding:0}
+#about-view .story{padding:42px}
+#about-view .approach{padding:76px 0 0}
+footer#join{border-top:1px solid var(--line);padding:70px 0 28px;background:linear-gradient(0deg,rgba(127,23,23,.16),transparent)}
+@media(max-width:620px){main.route-main,main#courses-view,main#about-view,main#gallery-view{padding:70px 20px 82px}main#admission-view{padding:30px 14px 50px}#about-view .story{padding:26px}#about-view .approach{padding-top:54px}}
+.menu-toggle{display:none}
+.mobile-nav-cta{display:none}
+.menu-toggle .menu-bar{transform-origin:12px 12px;transition:transform .2s,opacity .2s}
+.menu-toggle[aria-expanded="true"] .menu-bar--top{transform:translateY(6px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] .menu-bar--middle{opacity:0}
+.menu-toggle[aria-expanded="true"] .menu-bar--bottom{transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:900px){
+ nav{position:relative}
+ .menu-toggle{display:grid}
+ .menu-toggle{order:2}
+ #theme-toggle{order:-1}
+ .nr>.btn.p{display:none}
+ .links.is-open{position:absolute;top:calc(100% + 8px);left:20px;right:20px;z-index:95;display:flex;flex-direction:column;gap:4px;max-width:none;padding:10px;border:1px solid var(--gb);border-radius:14px;background:rgba(10,5,5,.96);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+ :root[data-theme="light"] .links.is-open{background:rgba(244,240,236,.98)}
+ .links.is-open a{display:block;padding:12px 14px;border-radius:8px}
+ .links.is-open a:hover,.links.is-open a[aria-current="page"]{background:var(--glass);color:var(--red)}
+ .links.is-open a::after{display:none}
+ .links.is-open a[aria-current="page"]{border-left:3px solid var(--red);padding-left:11px}
+ .links.is-open .mobile-nav-cta{display:block;margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}
+ .links.is-open .mobile-nav-cta a{display:flex;justify-content:center;padding:11px 16px;color:#fff;background:linear-gradient(135deg,var(--red),var(--red2));border:1px solid transparent}
+ .links.is-open .mobile-nav-cta a:hover{color:#fff;background:linear-gradient(135deg,var(--red),var(--red2))}
+}
+@media(max-width:620px){nav{padding:0 14px}.nr{gap:6px}.nr .btn{padding:9px 10px;font-size:.72rem}.links.is-open{left:14px;right:14px}}
+:root[data-theme="light"] .btn.g{color:var(--ink)}
+:root[data-theme="light"] .btn.g:hover{background:rgba(36,29,26,.06);box-shadow:0 10px 24px -8px rgba(36,29,26,.12)}
+:root[data-theme="light"] .hero h1{text-shadow:0 6px 50px rgba(36,29,26,.16)}
+:root[data-theme="light"] .hero .sub{text-shadow:0 2px 20px rgba(36,29,26,.14)}
+:root[data-theme="light"] .ring{border-color:rgba(36,29,26,.42)}
+:root[data-theme="light"] .vtop b{background:rgba(36,29,26,.2)}
+:root[data-theme="light"] .bigplay svg{fill:var(--ink)}
+:root[data-theme="light"] .prog{background:rgba(36,29,26,.2)}
+:root[data-theme="light"] .dots button:not(.on){background:rgba(36,29,26,.22)}
+:root[data-theme="light"] .gi svg{stroke:rgba(36,29,26,.55)}
+:root[lang="am"]{--fd:'Noto Sans Ethiopic','Nyala',system-ui,sans-serif;--fb:'Noto Sans Ethiopic','Nyala',system-ui,sans-serif}
+</style>
+</head>
+<body>
+<header><nav>
+ <a class="logo" href="#home">Turmi <i>Film</i></a>
+ <ul class="links" id="primary-nav"><li><a href="#home">Home</a></li><li><a href="#courses">Courses</a></li><li><a href="#about">About</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#admission">Admission</a></li><li class="mobile-nav-cta"><a class="btn p" href="#admission">Register now</a></li></ul>
+ <div class="nr"><button class="ib menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-nav" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="menu-bar menu-bar--top" d="M4 6h16"/><path class="menu-bar menu-bar--middle" d="M4 12h16"/><path class="menu-bar menu-bar--bottom" d="M4 18h16"/></svg></button><button class="ib" id="language-toggle" type="button" aria-label="Switch to Amharic" title="Switch to Amharic" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button><button class="ib" id="theme-toggle" type="button" aria-label="Switch to light mode"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button><a class="btn p" href="#admission">Register now</a></div>
+</nav></header>
+<div id="home-view" class="page-view" data-page-view="home">
+<section class="hero" id="home">
+ <div class="lensw" aria-hidden="true"><div class="lens"><img src="asets/lens.png" alt=""></div><img class="frame" src="asets/frame.png" alt=""></div>
+ <div>
+  <h1><span>Turmi</span> Film<br>College</h1>
+  <p class="sub">Precision in every frame</p>
+  <div class="cta"><a class="btn p" href="#admission">Register now</a><a class="btn g" href="#courses">Explore courses</a></div>
+ </div>
+</section>
+
+<div style="border-top:1px solid var(--line)"></div>
+<section id="why"><div class="wrap">
+ <span class="eyebrow">Why us</span>
+ <div class="why">
+  <div class="orbit">
+   <div class="ring"></div>
+   <div class="core"><h3>Why Turmi</h3><p>We didn’t set out to play it safe. Turmi began in a small studio with borrowed gear and a refusal to teach film the usual way. Real sets, real crews, real deadlines.</p></div>
+   <div class="sat" style="--d:0s"><div class="chip"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10h18v10H3zM3 10l2.5-5.5 4 1.5M9.5 6l3.5-1.5 3 1.5M16 6l3-1.5 2 5.5"/></svg></div></div>
+   <div class="sat" style="--d:-6s"><div class="chip"><svg class="ic" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0012 3z"/></svg></div></div>
+   <div class="sat" style="--d:-12s"><div class="chip"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 15h7M9 18h4"/></svg></div></div>
+   <div class="sat" style="--d:-18s"><div class="chip"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div></div>
+   <div class="sat" style="--d:-24s"><div class="chip"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4l10 5-10 5L2 9zM6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></svg></div></div>
+  </div>
+  <div>
+   <div class="vwin" id="vw">
+    <div class="vtop"><b></b><span><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z"/></svg><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 11l8-4M8 13l8 4"/></svg></span></div>
+    <div class="screen" id="scr" role="button" tabindex="0" aria-label="Play or pause video">
+     <svg class="sc" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0707"/><stop offset=".55" stop-color="#8e1f1b"/><stop offset="1" stop-color="#e6a35f"/></linearGradient></defs>
+     <rect width="640" height="360" fill="url(#sk)"/><circle cx="440" cy="210" r="58" fill="#ffd9a0" opacity=".9"/><circle cx="440" cy="210" r="110" fill="#ffb877" opacity=".16"/>
+     <path d="M0 270c90-50 170-40 260 0s190 30 380-20v110H0z" fill="#2a0c0c"/><path d="M0 310c120-40 240-20 340 10s200 10 300-20v60H0z" fill="#120606"/></svg>
+     <div class="bigplay"><i><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></i></div>
+    </div>
+    <div class="vbar"><button id="pp" aria-label="Play"><svg class="ic" viewBox="0 0 24 24" style="fill:currentColor"><path id="pi" d="M7 4l13 8-13 8z"/></svg></button><span id="tc">1:02</span><div class="prog"><i id="pg"></i></div><span>3:50</span>
+     <button aria-label="Volume"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 010 6"/></svg></button>
+     <button aria-label="Settings"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></button>
+     <button aria-label="Fullscreen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+   </div>
+   <div class="laurels" id="lr"></div>
+  </div>
+ </div>
+</div></section>
+
+<div style="border-top:1px solid var(--line)"></div>
+<section><div class="wrap">
+ <div class="head"><span class="eyebrow">Testimonials</span><h2>What our graduates say</h2><p>Straight from the people who trained on our sets and kept shooting.</p></div>
+ <div class="tc"><div class="fade" id="tf"><q id="tq"></q><div class="who"><div class="av" id="ta"></div><div><b id="tn"></b><small id="tr"></small></div></div></div><div class="dots" id="td"></div></div>
+</div></section>
+
+<div class="stats"><div class="wrap">
+ <div><b data-n="13" data-s="+">0</b><span>Years of experience</span></div>
+ <div><b data-n="20" data-s="+">0</b><span>Professional instructors</span></div>
+ <div><b data-n="13" data-s="K+">0</b><span>Completed projects</span></div>
+</div></div>
+
+<section id="home-gallery"><div class="wrap">
+ <div class="head"><span class="eyebrow">Gallery</span><h2>From the studio floor</h2></div>
+ <div class="gal" id="gl"></div>
+ <div class="gallery-link"><a class="btn g" href="#gallery">View gallery</a></div>
+</div></section>
+
+<div style="border-top:1px solid var(--line)"></div>
+<section><div class="wrap">
+ <div class="head"><span class="eyebrow">News</span><h2>Latest from the academy</h2><p>Updates, results and announcements from Turmi.</p></div>
+ <div class="thread"><div class="msg fade" id="nf"><div class="av" id="nav"></div><div class="bub"><header><b>Turmi Academy</b><small id="nd"></small></header><h3 id="nh"></h3><p id="np"></p></div></div><div class="dots" id="nd2"></div></div>
+</div></section>
+</div>
+<main id="courses-view" class="page-view route-main courses-main" data-page-view="courses" hidden>
+<div class="intro"><span class="eyebrow">Explore our courses</span><h1>Find your frame</h1><p>Build your craft through hands-on film training, from the first idea to the final cut.</p></div>
+ <div class="courses">
+   <article class="course">
+    <svg class="course-art" viewBox="0 0 600 260" role="img" aria-label="Illustration of a cinema camera">
+     <defs><linearGradient id="camera-bg" x2="1" y2="1"><stop stop-color="#341313"/><stop offset="1" stop-color="#10151a"/></linearGradient><radialGradient id="lens-glow"><stop stop-color="#e6c98f"/><stop offset=".35" stop-color="#d2342f"/><stop offset="1" stop-color="#0b1015"/></radialGradient></defs>
+     <rect width="600" height="260" rx="14" fill="url(#camera-bg)"/><circle cx="460" cy="72" r="95" fill="#d2342f" opacity=".12"/><path d="M75 186h150l32 32H45z" fill="#080909"/><rect x="144" y="72" width="216" height="132" rx="16" fill="#211719" stroke="#e6c98f" stroke-opacity=".7" stroke-width="4"/><path d="M183 72l24-34h78l24 34" fill="#171313" stroke="#e6c98f" stroke-opacity=".6" stroke-width="4"/><circle cx="361" cy="138" r="77" fill="#080b10" stroke="#d2342f" stroke-width="7"/><circle cx="361" cy="138" r="58" fill="url(#lens-glow)" stroke="#e6c98f" stroke-opacity=".8" stroke-width="3"/><circle cx="361" cy="138" r="28" fill="#080c12" stroke="#f6efe6" stroke-opacity=".6" stroke-width="3"/><circle cx="344" cy="119" r="8" class="gold"/><path d="M146 210l-20 35m166-35 22 35" class="line" opacity=".5"/>
+    </svg>
+    <span class="course-number">Course 01</span><h2>Cinematography</h2><p>Learn to shape stories with camera work, lighting, composition, and visual language.</p><a class="btn enroll" href="#admission">Enroll</a>
+   </article>
+   <article class="course">
+    <svg class="course-art" viewBox="0 0 600 260" role="img" aria-label="Illustration of a film director's clapperboard">
+     <defs><linearGradient id="direct-bg" x2="1" y2="1"><stop stop-color="#191324"/><stop offset="1" stop-color="#351514"/></linearGradient></defs>
+     <rect width="600" height="260" rx="14" fill="url(#direct-bg)"/><circle cx="115" cy="52" r="115" fill="#e6c98f" opacity=".08"/><path d="M140 86l32-44 56 41-32 44zm89-4 32-44 56 41-32 44zm89-4 30-42 54 40-30 42z" fill="#d2342f"/><rect x="143" y="91" width="315" height="127" rx="10" fill="#161314" stroke="#e6c98f" stroke-width="4"/><path d="M173 125h78m-78 28h106m-106 28h63" class="line"/><circle cx="379" cy="154" r="40" fill="#d2342f" opacity=".8"/><path d="M367 132l34 22-34 22z" fill="#f6efe6"/><path d="M98 220h400" stroke="#f6efe6" stroke-opacity=".25" stroke-width="3"/>
+    </svg>
+    <span class="course-number">Course 02</span><h2>Film Directing</h2><p>Develop your vision and guide performances, crews, and scenes from script to screen.</p><a class="btn enroll" href="#admission">Enroll</a>
+   </article>
+   <article class="course">
+    <svg class="course-art" viewBox="0 0 600 260" role="img" aria-label="Illustration of a film editing timeline">
+     <defs><linearGradient id="edit-bg" x2="1" y2="1"><stop stop-color="#101d22"/><stop offset="1" stop-color="#17101b"/></linearGradient></defs>
+     <rect width="600" height="260" rx="14" fill="url(#edit-bg)"/><rect x="52" y="42" width="496" height="119" rx="12" fill="#080c10" stroke="#e6c98f" stroke-opacity=".45" stroke-width="3"/><path d="M75 130l73-48 54 24 83-47 84 54 72-37 84 54v22H75z" fill="#d2342f" opacity=".55"/><path d="M75 143l74-27 53 22 83-38 84 41 73-25 83 29v14H75z" fill="#e6c98f" opacity=".3"/><path d="M205 50v102" stroke="#f6efe6" stroke-width="3" stroke-dasharray="7 7"/><rect x="58" y="177" width="484" height="26" rx="6" fill="#76201e"/><rect x="58" y="211" width="310" height="24" rx="6" fill="#1e5d69"/><rect x="373" y="211" width="169" height="24" rx="6" fill="#b18343"/><path d="M313 173v68" stroke="#f6efe6" stroke-width="4"/><circle cx="313" cy="171" r="8" class="gold"/>
+    </svg>
+    <span class="course-number">Course 03</span><h2>Film Editing</h2><p>Build rhythm and meaning in the edit as you turn footage into a finished story.</p><a class="btn enroll" href="#admission">Enroll</a>
+   </article>
+   <article class="course">
+    <svg class="course-art" viewBox="0 0 600 260" role="img" aria-label="Illustration of a screenplay and pencil">
+     <defs><linearGradient id="script-bg" x2="1" y2="1"><stop stop-color="#271712"/><stop offset="1" stop-color="#121319"/></linearGradient></defs>
+     <rect width="600" height="260" rx="14" fill="url(#script-bg)"/><circle cx="476" cy="58" r="110" fill="#d2342f" opacity=".12"/><rect x="173" y="29" width="222" height="204" rx="9" fill="#e9ddc9"/><rect x="188" y="44" width="192" height="174" rx="4" fill="#f6efe6"/><path d="M212 72h112m-112 17h140m-140 18h77m-77 30h130m-130 17h112m-112 18h86" stroke="#51433b" stroke-width="4" stroke-linecap="round" opacity=".55"/><path d="M397 189l97-117 27 23-97 117-37 14z" fill="#d2342f"/><path d="M397 189l27 23-37 14z" fill="#e6c98f"/><path d="M487 72l13-16 27 23-13 16z" fill="#f6efe6"/>
+    </svg>
+    <span class="course-number">Course 04</span><h2>Screenwriting &amp; Production</h2><p>Take an idea through story development, planning, and the practical work of production.</p><a class="btn enroll" href="#admission">Enroll</a>
+   </article>
+ </div>
+</main>
+<main id="about-view" class="page-view route-main about-main" data-page-view="about" hidden>
+<div class="intro"><span class="eyebrow">About Turmi</span><h1>Film education, grounded in the work</h1><p>We didn’t set out to play it safe. Turmi began in a small studio with borrowed gear and a refusal to teach film the usual way.</p></div>
+ <section class="story" aria-labelledby="story-title">
+  <div><span class="story-label">Our approach</span><h2 id="story-title">Learn by making films</h2></div>
+  <div class="story-copy"><p>Film is a craft best learned through practice. At Turmi, the focus is on bringing ideas to life: working with the tools, collaborating with a crew, and taking a project from its first frame toward a finished story.</p><p>That means learning in a hands-on environment built around the realities of filmmaking—not just talking about how films are made.</p></div>
+ </section>
+ <section class="approach" aria-labelledby="approach-title">
+  <div class="approach-head"><span class="eyebrow">What matters here</span><h2 id="approach-title">Real sets. Real crews. Real deadlines.</h2></div>
+  <div class="pillars">
+   <article class="pillar"><span>01</span><h3>Real sets</h3><p>Put your learning into practice in film-making environments, with hands-on work at the center.</p></article>
+   <article class="pillar"><span>02</span><h3>Real crews</h3><p>Film is collaborative. Learn to contribute, communicate, and create alongside a team.</p></article>
+   <article class="pillar"><span>03</span><h3>Real deadlines</h3><p>Practice planning your work, meeting deadlines, and seeing a project through to completion.</p></article>
+  </div>
+  <div class="cta"><a class="btn" href="#courses">Explore our courses</a></div>
+ </section>
+</main>
+<main id="gallery-view" class="page-view route-main gallery-main" data-page-view="gallery" hidden>
+<div class="intro"><span class="eyebrow">Gallery</span><h1>From the studio floor</h1><p>Moments from the Turmi Film College community.</p></div>
+ <div class="gallery" id="gallery-grid"></div>
+</main>
+<main id="admission-view" class="page-view route-main admission-main" data-page-view="admission" hidden>
+<ol class="steps" id="steps-indicator" aria-label="Enrollment progress">
+  <li class="step is-current" data-step="1" aria-current="step"><span class="step-number">1</span><span class="step-label">Course</span></li>
+  <li class="step" data-step="2"><span class="step-number">2</span><span class="step-label">Student Info</span></li>
+  <li class="step" data-step="3"><span class="step-number">3</span><span class="step-label">Background</span></li>
+  <li class="step" data-step="4"><span class="step-number">4</span><span class="step-label">Schedule</span></li>
+  <li class="step" data-step="5"><span class="step-number">5</span><span class="step-label">Documents</span></li>
+  <li class="step" data-step="6"><span class="step-number">6</span><span class="step-label">Review</span></li>
+ </ol>
+ <form class="reg-card" id="reg-form" novalidate>
+  <fieldset class="form-step" data-step="1">
+   <legend>Step 1 — Course Selection</legend>
+   <p class="step-hint">Choose your primary program. All courses are taught fully on campus.</p>
+   <div class="form-grid">
+    <div class="field"><label for="reg-course">Primary Course <span class="req">*</span></label><select id="reg-course" name="course" required><option value="">— Select a course —</option><option>Cinematography</option><option>Film Directing</option><option>Film Editing</option><option>Screenwriting &amp; Production</option></select><small class="error-msg" aria-live="polite"></small></div>
+    <div class="field"><label for="reg-course2">Second Choice (optional)</label><select id="reg-course2" name="course2"><option value="">— None —</option><option>Cinematography</option><option>Film Directing</option><option>Film Editing</option><option>Screenwriting &amp; Production</option></select><small class="error-msg" aria-live="polite"></small></div>
+   </div>
+  </fieldset>
+  <fieldset class="form-step" data-step="2" hidden>
+   <legend>Step 2 — Student Information</legend>
+   <p class="step-hint">Tell us who you are. These details will be included in your application preview.</p>
+   <div class="form-grid">
+    <div class="field"><label for="reg-name">Full Name <span class="req">*</span></label><input id="reg-name" name="name" type="text" autocomplete="name" required><small class="error-msg" aria-live="polite"></small></div>
+    <div class="field"><label for="reg-dob">Date of Birth</label><input id="reg-dob" name="dob" type="date"><small class="error-msg" aria-live="polite"></small></div>
+    <div class="field"><label for="reg-gender">Gender</label><select id="reg-gender" name="gender"><option value="">— Prefer not to say —</option><option>Female</option><option>Male</option><option>Other</option></select><small class="error-msg" aria-live="polite"></small></div>
+    <div class="field"><label for="reg-phone">Phone Number <span class="req">*</span></label><input id="reg-phone" name="phone" type="tel" autocomplete="tel" placeholder="09XXXXXXXX" required><small class="error-msg" aria-live="polite"></small></div>
+    <div class="field"><label for="reg-email">Email Address <span class="req">*</span></label><input id="reg-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><small class="error-msg" aria-live="polite"></small></div>
+    <div class="field"><label for="reg-city">City / Address <span class="req">*</span></label><input id="reg-city" name="city" type="text" autocomplete="address-level2" required><small class="error-msg" aria-live="polite"></small></div>
+   </div>
+  </fieldset>
+  <fieldset class="form-step" data-step="3" hidden>
+   <legend>Step 3 — Education &amp; Experience</legend>
+   <p class="step-hint">No film background? That’s fine—many filmmakers start by learning the basics.</p>
+   <div class="form-grid">
+    <div class="field"><label for="reg-education">Education Level <span class="req">*</span></label><select id="reg-education" name="education" required><option value="">— Select —</option><option>Secondary School</option><option>High School / Grade 12</option><option>Diploma</option><option>Degree or Above</option></select><small class="error-msg" aria-live="polite"></small></div>
+    <div class="field field--full"><span class="field-label" id="lbl-exp">Filmmaking Experience <span class="req">*</span></span><div class="radio-row" role="radiogroup" aria-labelledby="lbl-exp"><label class="radio-pill"><input type="radio" name="experience" value="Complete beginner"><span>Complete beginner</span></label><label class="radio-pill"><input type="radio" name="experience" value="Some self-taught practice"><span>Self-taught practice</span></label><label class="radio-pill"><input type="radio" name="experience" value="Worked on productions"><span>Worked on productions</span></label></div><small class="error-msg" aria-live="polite"></small></div>
+    <div class="field field--full"><label for="reg-interests">Skills &amp; Interests</label><textarea id="reg-interests" name="interests" placeholder="e.g. documentary storytelling, camera work, color grading"></textarea><small class="error-msg" aria-live="polite"></small></div>
+    <div class="field field--full"><label for="reg-portfolio">Previous Work / Portfolio Link (optional)</label><input id="reg-portfolio" name="portfolio" type="url" placeholder="https://"><small class="error-msg" aria-live="polite"></small></div>
+   </div>
+  </fieldset>
+  <fieldset class="form-step" data-step="4" hidden>
+   <legend>Step 4 — Preferred Schedule &amp; Intake</legend>
+   <p class="step-hint">All sessions take place on campus. Pick the schedule that fits your week.</p>
+   <div class="form-grid">
+    <div class="field field--full"><span class="field-label" id="lbl-sched">Preferred Training Schedule <span class="req">*</span></span><div class="radio-row" role="radiogroup" aria-labelledby="lbl-sched"><label class="radio-pill"><input type="radio" name="schedule" value="Weekday Mornings (9:00–12:30)"><span>Weekday Mornings</span></label><label class="radio-pill"><input type="radio" name="schedule" value="Weekday Evenings (17:30–20:30)"><span>Weekday Evenings</span></label><label class="radio-pill"><input type="radio" name="schedule" value="Weekend Full-Day (9:00–16:00)"><span>Weekend Full-Day</span></label></div><small class="error-msg" aria-live="polite"></small></div>
+    <div class="field"><label for="reg-intake">Preferred Intake <span class="req">*</span></label><select id="reg-intake" name="intake" required><option value="">— Select intake —</option><option>January 2027 Intake</option><option>March 2027 Intake</option></select><small class="error-msg" aria-live="polite"></small></div>
+    <div class="field"><label for="reg-campus">Campus</label><input id="reg-campus" type="text" value="Turmi Main Campus (in person only)" disabled></div>
+   </div>
+  </fieldset>
+  <fieldset class="form-step" data-step="5" hidden>
+   <legend>Step 5 — Document Uploads</legend>
+   <p class="step-hint">PDF, JPG, or PNG files up to 5 MB each. Files stay in this browser and are not uploaded.</p>
+   <div class="form-grid">
+    <div class="field field--full"><label for="reg-id">National ID / Passport Scan <span class="req">*</span></label><div class="file-drop"><input id="reg-id" name="id" type="file" accept=".pdf,.jpg,.jpeg,.png" required></div><small class="error-msg" aria-live="polite"></small></div>
+    <div class="field field--full"><label for="reg-cert">Education Certificate (optional)</label><div class="file-drop"><input id="reg-cert" name="cert" type="file" accept=".pdf,.jpg,.jpeg,.png"></div><small class="error-msg" aria-live="polite"></small></div>
+    <div class="field field--full"><label for="reg-work">Portfolio / Previous Work Sample (optional)</label><div class="file-drop"><input id="reg-work" name="work" type="file" accept=".pdf,.jpg,.jpeg,.png"></div><small class="error-msg" aria-live="polite"></small></div>
+   </div>
+  </fieldset>
+  <fieldset class="form-step" data-step="6" hidden>
+   <legend>Step 6 — Review &amp; Submit</legend>
+   <p class="step-hint">Review the details below. You can go back to edit any step.</p>
+   <dl class="review-box">
+    <div><dt>Course</dt><dd id="rev-course">—</dd></div><div><dt>Second Choice</dt><dd id="rev-course2">—</dd></div>
+    <div><dt>Name</dt><dd id="rev-name">—</dd></div><div><dt>Date of Birth</dt><dd id="rev-dob">—</dd></div>
+    <div><dt>Gender</dt><dd id="rev-gender">—</dd></div><div><dt>Phone</dt><dd id="rev-phone">—</dd></div>
+    <div><dt>Email</dt><dd id="rev-email">—</dd></div><div><dt>City / Address</dt><dd id="rev-city">—</dd></div>
+    <div><dt>Education</dt><dd id="rev-education">—</dd></div><div><dt>Experience</dt><dd id="rev-experience">—</dd></div>
+    <div><dt>Schedule</dt><dd id="rev-schedule">—</dd></div><div><dt>Intake</dt><dd id="rev-intake">—</dd></div>
+    <div><dt>Skills / Interests</dt><dd id="rev-interests">—</dd></div><div><dt>Portfolio</dt><dd id="rev-portfolio">—</dd></div>
+    <div class="field--full"><dt>Documents</dt><dd id="rev-docs">—</dd></div>
+   </dl>
+   <div class="terms field"><label class="radio-pill"><input type="checkbox" id="reg-terms"><span>I confirm these details are accurate and understand this form is not sent to Turmi until online submission is connected.</span></label><small class="error-msg" aria-live="polite"></small></div>
+  </fieldset>
+  <div class="form-nav">
+   <button class="btn btn-outline" id="reg-back" type="button" hidden>← Back</button>
+   <button class="btn" id="reg-next" type="button">Continue →</button>
+   <button class="btn" id="reg-submit" type="submit" hidden>Submit Registration</button>
+  </div>
+ </form>
+ <section class="confirmation" id="confirmation" aria-live="polite" hidden>
+  <div class="conf-card">
+   <div class="conf-icon" aria-hidden="true">✓</div>
+   <p class="eyebrow">Application prepared</p>
+   <h1 id="conf-title" tabindex="-1">Registration details ready</h1>
+   <p class="conf-lead">Your details are shown below. This browser-generated reference is for your records only; the application and documents have not been sent to Turmi because the submission API is not connected yet.</p>
+   <p class="reg-number">Registration No. (local reference): <strong id="conf-regno"></strong></p>
+   <dl class="conf-grid">
+    <div><dt>Course</dt><dd id="conf-course">—</dd></div><div><dt>Second choice</dt><dd id="conf-course2">—</dd></div>
+    <div><dt>Student</dt><dd id="conf-name">—</dd></div><div><dt>Email</dt><dd id="conf-email">—</dd></div>
+    <div><dt>Phone</dt><dd id="conf-phone">—</dd></div><div><dt>City / Address</dt><dd id="conf-city">—</dd></div>
+    <div><dt>Schedule</dt><dd id="conf-schedule">—</dd></div><div><dt>Intake</dt><dd id="conf-intake">—</dd></div>
+   </dl>
+   <div class="conf-actions"><button class="btn" id="print-btn" type="button">Print Summary</button><a class="btn btn-outline" href="#home">Back to Home</a><a class="btn btn-outline" href="#admission" data-restart-enrollment>New Application</a></div>
+  </div>
+ </section>
+</main>
+<footer id="join"><div class="wrap">
+ <div class="fg">
+  <div><a class="logo" href="#home">Turmi <i>Film</i></a><p>A studio-first film college. Precision in every frame.</p></div>
+  <div><h4>Explore</h4><ul><li><a href="#home">Home</a></li><li><a href="#courses">Courses</a></li><li><a href="#about">About</a></li><li><a href="#gallery">Gallery</a></li></ul></div>
+  <div><h4>Admission</h4><ul><li><a href="#admission">Overview</a></li><li><a href="#admission">Requirements</a></li><li><a href="#admission">Schedule &amp; fees</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li><a href="#">hello@turmi.example</a></li><li><a href="#">+251 000 000 000</a></li></ul></div>
+ </div>
+ <div class="fb">&copy; 2026 Turmi Film College. All rights reserved.</div>
+</div></footer>
+<script>
+let currentLanguage='en';
+const amTranslations={
+ 'Turmi Film College':'ቱርሚ ፊልም ኮሌጅ','Film':'ፊልም','College':'ኮሌጅ','Home':'መነሻ','Courses':'ኮርሶች','About':'ስለ እኛ','Gallery':'ማዕከለ ሥዕል','Admission':'መግቢያ','Register now':'አሁኑኑ ይመዝገቡ','Switch to Amharic':'ወደ አማርኛ ቀይር','Switch to English':'ወደ እንግሊዝኛ ቀይር','Switch to light mode':'ወደ ብርሃን ሁነታ ቀይር','Switch to dark mode':'ወደ ጨለማ ሁነታ ቀይር','Open navigation':'የማውጫ ዝርዝሩን ክፈት','Close navigation':'የማውጫ ዝርዝሩን ዝጋ',
+ 'Precision in every frame':'በእያንዳንዱ ፍሬም ውስጥ ትክክለኛነት','Explore courses':'ኮርሶችን ያስሱ','Why us':'ለምን እኛ','Why Turmi':'ለምን ቱርሚ','We didn’t set out to play it safe. Turmi began in a small studio with borrowed gear and a refusal to teach film the usual way. Real sets, real crews, real deadlines.':'በተለመደው መንገድ ለመሄድ አልጀመርንም። ቱርሚ በትንሽ ስቱዲዮ፣ በተበደረ መሣሪያ እና ፊልምን በተለመደው መንገድ ላለማስተማር ባለን ቁርጠኝነት ተጀመረ። እውነተኛ የቀረጻ ቦታዎች፣ እውነተኛ ቡድኖች፣ እውነተኛ የጊዜ ገደቦች።',
+ 'Testimonials':'የተመራቂዎች አስተያየት','What our graduates say':'ተመራቂዎቻችን ምን ይላሉ?','Straight from the people who trained on our sets and kept shooting.':'በእኛ የቀረጻ ቦታዎች ላይ ከሰለጠኑና ፊልም መሥራታቸውን ከቀጠሉ ሰዎች የቀጥታ አስተያየት።','Cinematography, class of 2023':'ሲኒማቶግራፊ፣ የ2023 ተማሪ','Editing, class of 2024':'ኤዲቲንግ፣ የ2024 ተማሪ','Directing, class of 2022':'ዳይሬክቲንግ፣ የ2022 ተማሪ',
+ 'Turmi taught me to see a scene before I press record. I left with a reel, not just a certificate.':'ቱርሚ ቀረጻ ከመጀመሬ በፊት ትዕይንትን እንዴት ማየት እንደሚገባ አስተማረኝ። ከምስክር ወረቀት ብቻ ሳይሆን የራሴን ሪል ይዤ ወጣሁ።','The editing bay is where it clicked. Real footage, real deadlines, honest feedback.':'በኤዲቲንግ ክፍሉ ውስጥ ነው ሁሉም የገባኝ። እውነተኛ ቀረጻ፣ እውነተኛ የጊዜ ገደቦች፣ ቅን ግብረመልስ።','Small cohorts meant I held a camera in week one. That head start never left me.':'በትንንሽ ቡድኖች ስለምንማር በመጀመሪያው ሳምንት ካሜራ ያዝኩ። ያ ቀድሞ የተገኘ ዕድል ሁልጊዜ ከእኔ ጋር ነው።',
+ 'Years of experience':'የልምድ ዓመታት','Professional instructors':'ባለሙያ አስተማሪዎች','Completed projects':'የተጠናቀቁ ፕሮጀክቶች','From the studio floor':'ከስቱዲዮ የሥራ ቦታ','View gallery':'ማዕከለ ሥዕሉን ይመልከቱ','News':'ዜና','Latest from the academy':'ከአካዳሚው የቅርብ ጊዜ ዜና','Updates, results and announcements from Turmi.':'ከቱርሚ የተላለፉ ዝማኔዎች፣ ውጤቶች እና ማስታወቂያዎች።','Turmi Academy':'የቱርሚ አካዳሚ',
+ 'October 2026':'ኦክቶበር 2026','September 2026':'ሴፕቴምበር 2026','August 2026':'ኦገስት 2026','Spring intake is open':'የጸደይ ዙር ምዝገባ ተከፍቷል','Applications are open for the twelve-week cinematography intensive. Seats are limited.':'የ12 ሳምንት የሲኒማቶግራፊ ጥልቅ ስልጠና ማመልከቻ ተከፍቷል። የቦታ ብዛት ውስን ነው።','Graduate shorts head to festivals':'የተመራቂዎች አጫጭር ፊልሞች ወደ ፌስቲቫሎች እያመሩ ነው','Three student films from the 2023 class were selected for regional showcases.':'ከ2023 ክፍል የተሠሩ ሦስት የተማሪ ፊልሞች ለክልላዊ ማሳያዎች ተመርጠዋል።','A second sound stage opens':'ሁለተኛ የድምፅ ስቱዲዮ ተከፈተ','The new studio bay gives live-action cohorts more time on set.':'አዲሱ የስቱዲዮ ክፍል ለቀጥታ ቀረጻ ቡድኖች በቀረጻ ቦታ ላይ ተጨማሪ ጊዜ ይሰጣል።','Award title':'የሽልማት ርዕስ',
+ 'Play or pause video':'ቪዲዮውን ያጫውቱ ወይም ያቁሙ','Play':'አጫውት','Volume':'ድምፅ','Settings':'ቅንብሮች','Fullscreen':'ሙሉ ማያ ገጽ','Slide 1':'ስላይድ 1','Slide 2':'ስላይድ 2','Slide 3':'ስላይድ 3',
+ 'Explore our courses':'ኮርሶቻችንን ያስሱ','Find your frame':'ፍሬምዎን ያግኙ','Build your craft through hands-on film training, from the first idea to the final cut.':'ከመጀመሪያው ሐሳብ እስከ የመጨረሻው ኤዲት ድረስ፣ በተግባራዊ የፊልም ስልጠና ችሎታዎን ያዳብሩ።','Course 01':'ኮርስ 01','Course 02':'ኮርስ 02','Course 03':'ኮርስ 03','Course 04':'ኮርስ 04','Cinematography':'ሲኒማቶግራፊ','Learn to shape stories with camera work, lighting, composition, and visual language.':'በካሜራ ሥራ፣ በብርሃን፣ በቅንብር እና በምስላዊ ቋንቋ ታሪኮችን መቅረጽ ይማሩ።','Enroll':'ይመዝገቡ','Film Directing':'የፊልም ዳይሬክቲንግ','Develop your vision and guide performances, crews, and scenes from script to screen.':'ራዕይዎን ያዳብሩ፤ ከስክሪፕት እስከ ማያ ገጽ ድረስ ተዋናዮችን፣ ቡድኖችን እና ትዕይንቶችን ይምሩ።','Film Editing':'የፊልም ኤዲቲንግ','Build rhythm and meaning in the edit as you turn footage into a finished story.':'ቀረጻን ወደ ተጠናቀቀ ታሪክ ሲቀይሩ በኤዲቲንግ ሂደት ምትን እና ትርጉምን ይፍጠሩ።','Screenwriting & Production':'ስክሪንራይቲንግ እና ፕሮዳክሽን','Take an idea through story development, planning, and the practical work of production.':'ሐሳብን በታሪክ ማዳበር፣ በዕቅድ እና በተግባራዊ የፕሮዳክሽን ሥራ ውስጥ አሳልፈው ይውሰዱ።',
+ 'About Turmi':'ስለ ቱርሚ','Film education, grounded in the work':'በተግባር የተመሠረተ የፊልም ትምህርት','We didn’t set out to play it safe. Turmi began in a small studio with borrowed gear and a refusal to teach film the usual way.':'በተለመደው መንገድ ለመሄድ አልጀመርንም። ቱርሚ በትንሽ ስቱዲዮ፣ በተበደረ መሣሪያ እና ፊልምን በተለመደው መንገድ ላለማስተማር ባለን ቁርጠኝነት ተጀመረ።','Our approach':'አቀራረባችን','Learn by making films':'ፊልሞችን በመሥራት ይማሩ','Film is a craft best learned through practice. At Turmi, the focus is on bringing ideas to life: working with the tools, collaborating with a crew, and taking a project from its first frame toward a finished story.':'ፊልም በተግባር በተሻለ ሁኔታ የሚማሩት ሙያ ነው። በቱርሚ ሐሳቦችን ወደ ሕይወት ማምጣት ላይ እናተኩራለን፤ መሣሪያዎችን በመጠቀም፣ ከቡድን ጋር በመተባበር እና ፕሮጀክትን ከመጀመሪያው ፍሬም እስከ ተጠናቀቀ ታሪክ በማድረስ።','That means learning in a hands-on environment built around the realities of filmmaking—not just talking about how films are made.':'ይህ ማለት ፊልሞች እንዴት እንደሚሠሩ በመነጋገር ብቻ ሳይሆን፣ በፊልም ሥራ እውነታዎች ዙሪያ በተዘጋጀ ተግባራዊ አካባቢ መማር ማለት ነው።','What matters here':'እዚህ አስፈላጊ የሆነው','Real sets. Real crews. Real deadlines.':'እውነተኛ የቀረጻ ቦታዎች። እውነተኛ ቡድኖች። እውነተኛ የጊዜ ገደቦች።','Real sets':'እውነተኛ የቀረጻ ቦታዎች','Put your learning into practice in film-making environments, with hands-on work at the center.':'ተግባራዊ ሥራን በማዕከል ባደረጉ የፊልም ሥራ አካባቢዎች የተማሩትን በተግባር ይተግብሩ።','Real crews':'እውነተኛ ቡድኖች','Film is collaborative. Learn to contribute, communicate, and create alongside a team.':'ፊልም የትብብር ሥራ ነው። ከቡድን ጋር አብረው ማበርከት፣ መግባባት እና መፍጠር ይማሩ።','Real deadlines':'እውነተኛ የጊዜ ገደቦች','Practice planning your work, meeting deadlines, and seeing a project through to completion.':'ሥራዎን ማቀድ፣ የጊዜ ገደቦችን ማክበር እና ፕሮጀክትን እስከ ማጠናቀቅ ማድረስ ይለማመዱ።','Explore our courses':'ኮርሶቻችንን ያስሱ',
+ 'Moments from the Turmi Film College community.':'ከቱርሚ ፊልም ኮሌጅ ማኅበረሰብ የተወሰዱ አፍታዎች።','Photo coming soon':'ፎቶው በቅርቡ ይጨመራል',
+ 'Enrollment progress':'የምዝገባ ሂደት','Course':'ኮርስ','Student Info':'የተማሪ መረጃ','Background':'ዳራ','Schedule':'የጊዜ ሰሌዳ','Documents':'ሰነዶች','Review':'ግምገማ','Step 1 — Course Selection':'ደረጃ 1 — የኮርስ ምርጫ','Choose your primary program. All courses are taught fully on campus.':'ዋና ፕሮግራምዎን ይምረጡ። ሁሉም ኮርሶች በካምፓስ በአካል ይሰጣሉ።','Primary Course':'ዋና ኮርስ','— Select a course —':'— ኮርስ ይምረጡ —','Second Choice (optional)':'ሁለተኛ ምርጫ (አማራጭ)','— None —':'— የለም —','Step 2 — Student Information':'ደረጃ 2 — የተማሪ መረጃ','Tell us who you are. These details will be included in your application preview.':'ስለ እርስዎ ይንገሩን። እነዚህ ዝርዝሮች በማመልከቻዎ ቅድመ እይታ ውስጥ ይካተታሉ።','Full Name':'ሙሉ ስም','Date of Birth':'የትውልድ ቀን','Gender':'ጾታ','— Prefer not to say —':'— መግለጽ አልፈልግም —','Female':'ሴት','Male':'ወንድ','Other':'ሌላ','Phone Number':'ስልክ ቁጥር','Email Address':'የኢሜይል አድራሻ','City / Address':'ከተማ / አድራሻ',
+ 'Step 3 — Education & Experience':'ደረጃ 3 — ትምህርት እና ልምድ','No film background? That’s fine—many filmmakers start by learning the basics.':'የፊልም ልምድ የለዎትም? ችግር የለውም፤ ብዙ ፊልም ሠሪዎች መሠረታዊ ነገሮችን በመማር ይጀምራሉ።','Education Level':'የትምህርት ደረጃ','— Select —':'— ይምረጡ —','Secondary School':'ሁለተኛ ደረጃ ትምህርት','High School / Grade 12':'ሁለተኛ ደረጃ / 12ኛ ክፍል','Diploma':'ዲፕሎማ','Degree or Above':'ዲግሪ ወይም ከዚያ በላይ','Filmmaking Experience':'የፊልም ሥራ ልምድ','Complete beginner':'ሙሉ በሙሉ ጀማሪ','Some self-taught practice':'በራስ ትምህርት ያገኘሁት አንዳንድ ልምድ','Self-taught practice':'በራስ ትምህርት ያገኘሁት ልምድ','Worked on productions':'በፕሮዳክሽኖች ላይ ሠርቻለሁ','Skills & Interests':'ክህሎቶች እና ፍላጎቶች','Previous Work / Portfolio Link (optional)':'የቀድሞ ሥራ / የፖርትፎሊዮ አገናኝ (አማራጭ)','e.g. documentary storytelling, camera work, color grading':'ለምሳሌ፦ ዘጋቢ ታሪክ አቀራረብ፣ የካሜራ ሥራ፣ የቀለም ማስተካከያ',
+ 'Step 4 — Preferred Schedule & Intake':'ደረጃ 4 — የሚመርጡት የስልጠና ሰሌዳ እና የመግቢያ ዙር','All sessions take place on campus. Pick the schedule that fits your week.':'ሁሉም ክፍለ ጊዜዎች በካምፓስ ይካሄዳሉ። ለሳምንትዎ የሚስማማውን ሰሌዳ ይምረጡ።','Preferred Training Schedule':'የሚመርጡት የስልጠና ሰሌዳ','Weekday Mornings':'የሥራ ቀን ጠዋት','Weekday Mornings (9:00–12:30)':'የሥራ ቀን ጠዋት (9:00–12:30)','Weekday Evenings':'የሥራ ቀን ምሽት','Weekday Evenings (17:30–20:30)':'የሥራ ቀን ምሽት (17:30–20:30)','Weekend Full-Day':'የሳምንት መጨረሻ ሙሉ ቀን','Weekend Full-Day (9:00–16:00)':'የሳምንት መጨረሻ ሙሉ ቀን (9:00–16:00)','Preferred Intake':'የሚመርጡት የመግቢያ ዙር','— Select intake —':'— የመግቢያ ዙር ይምረጡ —','January 2027 Intake':'የጃንዋሪ 2027 ዙር','March 2027 Intake':'የማርች 2027 ዙር','Campus':'ካምፓስ','Turmi Main Campus (in person only)':'ዋናው የቱርሚ ካምፓስ (በአካል ብቻ)',
+ 'Step 5 — Document Uploads':'ደረጃ 5 — ሰነዶችን መስቀል','PDF, JPG, or PNG files up to 5 MB each. Files stay in this browser and are not uploaded.':'PDF፣ JPG ወይም PNG ፋይሎች እያንዳንዳቸው እስከ 5 ሜባ ሊሆኑ ይችላሉ። ፋይሎቹ በዚህ አሳሽ ውስጥ ይቆያሉ እና አይላኩም።','National ID / Passport Scan':'የብሔራዊ መታወቂያ / ፓስፖርት ቅጂ','Education Certificate (optional)':'የትምህርት ማረጋገጫ (አማራጭ)','Portfolio / Previous Work Sample (optional)':'ፖርትፎሊዮ / የቀድሞ ሥራ ናሙና (አማራጭ)',
+ 'Step 6 — Review & Submit':'ደረጃ 6 — ክለሳ እና ማስገባት','Review the details below. You can go back to edit any step.':'ከታች ያሉትን ዝርዝሮች ይገምግሙ። ለማስተካከል ወደ ቀደመው ደረጃ መመለስ ይችላሉ።','Second Choice':'ሁለተኛ ምርጫ','Name':'ስም','Phone':'ስልክ','Email':'ኢሜይል','Education':'ትምህርት','Experience':'ልምድ','Intake':'የመግቢያ ዙር','Skills / Interests':'ክህሎቶች / ፍላጎቶች','Portfolio':'ፖርትፎሊዮ','I confirm these details are accurate and understand this form is not sent to Turmi until online submission is connected.':'እነዚህ ዝርዝሮች ትክክለኛ መሆናቸውን አረጋግጣለሁ፤ የመስመር ላይ ማስገቢያ እስኪገናኝ ድረስ ይህ ቅጽ ወደ ቱርሚ እንደማይላክ ተረድቻለሁ።','← Back':'← ተመለስ','Continue →':'ቀጥል →','Submit Registration':'ምዝገባውን አስገባ','Application prepared':'ማመልከቻው ተዘጋጅቷል','Registration details ready':'የምዝገባ ዝርዝሮች ዝግጁ ናቸው','Your details are shown below. This browser-generated reference is for your records only; the application and documents have not been sent to Turmi because the submission API is not connected yet.':'ዝርዝሮችዎ ከታች ቀርበዋል። ይህ በአሳሹ የተፈጠረ ማጣቀሻ ለመዝገብዎ ብቻ ነው፤ የማስገቢያ API ገና ስላልተገናኘ ማመልከቻውና ሰነዶቹ ወደ ቱርሚ አልተላኩም።','Registration No. (local reference):':'የምዝገባ ቁጥር (የአካባቢ ማጣቀሻ):','Second choice':'ሁለተኛ ምርጫ','Student':'ተማሪ','Print Summary':'ማጠቃለያውን ያትሙ','Back to Home':'ወደ መነሻ ተመለስ','New Application':'አዲስ ማመልከቻ',
+ 'A studio-first film college. Precision in every frame.':'ስቱዲዮን በማዕከል ያደረገ የፊልም ኮሌጅ። በእያንዳንዱ ፍሬም ውስጥ ትክክለኛነት።','Explore':'ያስሱ','Overview':'አጠቃላይ እይታ','Requirements':'መስፈርቶች','Schedule & fees':'የጊዜ ሰሌዳ እና ክፍያዎች','Contact':'ያግኙን','All rights reserved.':'መብቱ በሕግ የተጠበቀ ነው።',
+ 'Please select a primary course.':'እባክዎ ዋና ኮርስ ይምረጡ።','Choose a different second course.':'እባክዎ የተለየ ሁለተኛ ኮርስ ይምረጡ።','Enter your full name (at least 3 characters).':'ሙሉ ስምዎን ያስገቡ (ቢያንስ 3 ፊደላት)።','Enter a valid phone number.':'ትክክለኛ ስልክ ቁጥር ያስገቡ።','Enter a valid email address.':'ትክክለኛ የኢሜይል አድራሻ ያስገቡ።','Enter your city or address.':'ከተማዎን ወይም አድራሻዎን ያስገቡ።','Please select your education level.':'እባክዎ የትምህርት ደረጃዎን ይምረጡ።','Please choose an experience level.':'እባክዎ የልምድ ደረጃ ይምረጡ።','Enter a full link starting with http:// or https://.':'በhttp:// ወይም https:// የሚጀምር ሙሉ አገናኝ ያስገቡ።','Please choose a preferred schedule.':'እባክዎ የሚመርጡትን የስልጠና ሰሌዳ ይምረጡ።','Please choose an intake.':'እባክዎ የመግቢያ ዙር ይምረጡ።','Please choose a file.':'እባክዎ ፋይል ይምረጡ።','File must be 5 MB or smaller.':'ፋይሉ 5 ሜባ ወይም ከዚያ ያነሰ መሆን አለበት።','Choose a PDF, JPG, or PNG file.':'PDF፣ JPG ወይም PNG ፋይል ይምረጡ።','Please confirm the details and local-only submission status.':'ዝርዝሮቹን እና ማመልከቻው በአካባቢው ብቻ መዘጋጀቱን እባክዎ ያረጋግጡ።',
+ 'Illustration of a cinema camera':'የሲኒማ ካሜራ ምሳሌ ሥዕል','Illustration of a film director’s clapperboard':'የፊልም ዳይሬክተር ክላፐርቦርድ ምሳሌ ሥዕል',"Illustration of a film director's clapperboard":'የፊልም ዳይሬክተር ክላፐርቦርድ ምሳሌ ሥዕል','Illustration of a film editing timeline':'የፊልም ኤዲቲንግ የጊዜ መስመር ምሳሌ ሥዕል','Illustration of a screenplay and pencil':'የስክሪንፕሌይ እና እርሳስ ምሳሌ ሥዕል','Gallery photo placeholder 1':'የማዕከለ ሥዕል ፎቶ ቦታ ያዥ 1','Gallery photo placeholder 2':'የማዕከለ ሥዕል ፎቶ ቦታ ያዥ 2','Gallery photo placeholder 3':'የማዕከለ ሥዕል ፎቶ ቦታ ያዥ 3','Gallery photo placeholder 4':'የማዕከለ ሥዕል ፎቶ ቦታ ያዥ 4','Gallery photo placeholder 5':'የማዕከለ ሥዕል ፎቶ ቦታ ያዥ 5','Gallery photo placeholder 6':'የማዕከለ ሥዕል ፎቶ ቦታ ያዥ 6','Enrollment progress':'የምዝገባ ሂደት','© 2026 Turmi Film College. All rights reserved.':'© 2026 ቱርሚ ፊልም ኮሌጅ። መብቱ በሕግ የተጠበቀ ነው።'
+};
+Object.assign(amTranslations,{
+ 'Camera operator filming a scene':'ካሜራ ኦፕሬተር ትዕይንት ሲቀርጽ',
+ 'Film crew shooting a music video':'የፊልም ቡድን ሙዚቃ ቪዲዮ ሲቀርጽ',
+ 'Film crew on a studio set':'የፊልም ቡድን በስቱዲዮ ቀረጻ ቦታ ላይ',
+ 'Photographer holding a camera':'ካሜራ ይዞ የሚቀርጽ ፎቶ አንሺ',
+ 'Camera crew learning together':'አብረው የሚማሩ የካሜራ ቡድን',
+ 'Camera crew operating a video camera':'የቪዲዮ ካሜራ የሚያንቀሳቅስ ቡድን'
+});
+const englishByAmharic=new Map(Object.entries(amTranslations).map(([english,amharic])=>[amharic,english]));
+const originalTextNodes=new WeakMap();
+function localize(text){
+ const value=String(text).trim();
+ return currentLanguage==='am'?(amTranslations[value]||value):(englishByAmharic.get(value)||value);
+}
+function applyLanguage(){
+ document.documentElement.lang=currentLanguage;
+ document.title=localize('Turmi Film College');
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let node;
+ while((node=walker.nextNode())){
+  if(!node.nodeValue.trim())continue;
+  if(node.parentElement&&node.parentElement.closest('script,style'))continue;
+  if(!originalTextNodes.has(node))originalTextNodes.set(node,node.nodeValue);
+  const original=originalTextNodes.get(node);
+  const leading=original.match(/^\s*/)[0];
+  const trailing=original.match(/\s*$/)[0];
+  node.nodeValue=leading+localize(original.trim())+trailing;
+ }
+ document.querySelectorAll('[aria-label],[placeholder],[title],[alt]').forEach(element=>{
+  ['aria-label','placeholder','title','alt'].forEach(attribute=>{
+   if(element.hasAttribute(attribute))element.setAttribute(attribute,localize(element.getAttribute(attribute)));
+  });
+ });
+ if($('reg-campus'))$('reg-campus').value=localize('Turmi Main Campus (in person only)');
+ const theme=$('theme-toggle');
+ if(theme)theme.setAttribute('aria-label',localize(document.documentElement.dataset.theme==='light'?'Switch to dark mode':'Switch to light mode'));
+ const language=$('language-toggle');
+ if(language){
+  const label=currentLanguage==='en'?'Switch to Amharic':localize('Switch to English');
+  language.setAttribute('aria-label',label);
+  language.setAttribute('title',label);
+  language.setAttribute('aria-pressed',String(currentLanguage==='am'));
+ }
+ const menu=$('mobile-menu-toggle');
+ if(menu)menu.setAttribute('aria-label',localize(menu.getAttribute('aria-expanded')==='true'?'Close navigation':'Open navigation'));
+}
+const $=id=>document.getElementById(id);
+const languageToggle=$('language-toggle');
+languageToggle.addEventListener('click',()=>{
+ currentLanguage=currentLanguage==='en'?'am':'en';
+ applyLanguage();
+});
+function slider(items,dotsEl,fadeEl,render){let i=0,t;const ds=items.map((_,k)=>{const b=document.createElement('button');b.setAttribute('aria-label',localize('Slide '+(k+1)));b.onclick=()=>{go(k);auto()};dotsEl.appendChild(b);return b});
+ function go(k){i=k;fadeEl.style.opacity=0;setTimeout(()=>{render(items[k]);ds.forEach((b,j)=>b.classList.toggle('on',j===k));fadeEl.style.opacity=1},300)}
+ function auto(){clearInterval(t);t=setInterval(()=>go((i+1)%items.length),6500)}
+ render(items[0]);ds[0].classList.add('on');auto()}
+slider([["Turmi taught me to see a scene before I press record. I left with a reel, not just a certificate.","Abel Solomon","Cinematography, class of 2023"],["The editing bay is where it clicked. Real footage, real deadlines, honest feedback.","Meron Tadesse","Editing, class of 2024"],["Small cohorts meant I held a camera in week one. That head start never left me.","Dawit Alemu","Directing, class of 2022"]],$('td'),$('tf'),t=>{$('tq').textContent='\u201C'+localize(t[0])+'\u201D';$('tn').textContent=localize(t[1]);$('tr').textContent=localize(t[2]);$('ta').textContent=t[1].split(' ').map(x=>x[0]).join('')});
+const ni='<svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 9h16M8 5v4M16 5v4"/></svg>';
+slider([["October 2026","Spring intake is open","Applications are open for the twelve-week cinematography intensive. Seats are limited."],["September 2026","Graduate shorts head to festivals","Three student films from the 2023 class were selected for regional showcases."],["August 2026","A second sound stage opens","The new studio bay gives live-action cohorts more time on set."]],$('nd2'),$('nf'),n=>{$('nav').innerHTML=ni;$('nd').textContent=localize(n[0]);$('nh').textContent=localize(n[1]);$('np').textContent=localize(n[2])});
+const galleryPhotos=[
+ {src:'asets/images/cam2.jpg',alt:'Camera operator filming a scene'},
+ {src:'asets/images/Music%20Video%20Production.jpg',alt:'Film crew shooting a music video'},
+ {src:'asets/images/Film.jpg',alt:'Film crew on a studio set'},
+ {src:'asets/images/Photography.jpg',alt:'Photographer holding a camera'},
+ {src:'asets/images/courses.png',alt:'Camera crew learning together'},
+ {src:'asets/images/about.png',alt:'Camera crew operating a video camera'}
+];
+$('gl').innerHTML=galleryPhotos.slice(0,5).map((photo,index)=>`<div class="gi g${index+1}"><img src="${photo.src}" alt="${photo.alt}" loading="lazy"></div>`).join('');
+$('gallery-grid').innerHTML=galleryPhotos.map(photo=>`<div class="photo"><img src="${photo.src}" alt="${photo.alt}" loading="lazy"></div>`).join('');
+// laurels
+const lp=(s)=>{let l='';for(let k=0;k<9;k++){const a=(k/8)*150+15,r=36,x=50-r*Math.sin(a*Math.PI/180),y=50+r*Math.cos(a*Math.PI/180);l+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="6" ry="2.6" transform="rotate(${(a+90).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/><ellipse cx="${(100-x).toFixed(1)}" cy="${y.toFixed(1)}" rx="6" ry="2.6" transform="rotate(${(-a-90).toFixed(0)} ${(100-x).toFixed(1)} ${y.toFixed(1)})"/>`}
+ return `<div class="lw"><svg viewBox="0 0 100 100" fill="currentColor">${l}<circle cx="50" cy="50" r="15" fill="#f6efe6"/></svg>${s}</div>`};
+$('lr').innerHTML=['Award title','Award title','Award title'].map(s=>lp(localize(s))).join('');
+// video demo
+let pl=false,sec=62,vt;const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function tog(){pl=!pl;$('vw').classList.toggle('playing',pl);$('pi').setAttribute('d',pl?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z');clearInterval(vt);if(pl)vt=setInterval(()=>{sec=sec>=230?0:sec+1;$('tc').textContent=fmt(sec);$('pg').style.width=(sec/230*100)+'%'},1000)}
+$('scr').onclick=$('pp').onclick=tog;$('scr').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}};
+// counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,n=+el.dataset.n,s=el.dataset.s;let c=0;(function st(){c+=Math.max(.4,n/45);if(c>=n)el.textContent=n+s;else{el.textContent=Math.floor(c)+s;requestAnimationFrame(st)}})()}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(e=>io.observe(e));
+const themeToggle=$('theme-toggle');
+themeToggle.onclick=()=>{
+ const light=document.documentElement.dataset.theme!=='light';
+ document.documentElement.dataset.theme=light?'light':'dark';
+ themeToggle.setAttribute('aria-label',localize(light?'Switch to dark mode':'Switch to light mode'));
+ themeToggle.innerHTML=light
+  ?'<svg class="ic" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 1111 3.1 7 7 0 0020.9 13z"/></svg>'
+  :'<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
+};
+</script>
+<script>
+const form=$('reg-form');
+const steps=[...document.querySelectorAll('.form-step')];
+const stepItems=[...document.querySelectorAll('#steps-indicator .step')];
+const backBtn=$('reg-back');
+const nextBtn=$('reg-next');
+const submitBtn=$('reg-submit');
+const confirmation=$('confirmation');
+let currentStep=1;
+
+function showStep(step){
+ currentStep=step;
+ steps.forEach(fieldset=>{fieldset.hidden=Number(fieldset.dataset.step)!==step});
+ stepItems.forEach(item=>{
+  const index=Number(item.dataset.step);
+  item.classList.toggle('is-current',index===step);
+  item.classList.toggle('is-done',index<step);
+  if(index===step)item.setAttribute('aria-current','step');
+  else item.removeAttribute('aria-current');
+ });
+ backBtn.hidden=step===1;
+ nextBtn.hidden=step===steps.length;
+ submitBtn.hidden=step!==steps.length;
+ if(step===steps.length)buildReview();
+}
+
+function fieldOf(element){return element.closest('.field')}
+function clearError(field){
+ if(!field)return;
+ field.classList.remove('has-error');
+ const message=field.querySelector('.error-msg');
+ if(message)message.textContent='';
+}
+function setError(field,message){
+ if(!field)return;
+ field.classList.add('has-error');
+ const error=field.querySelector('.error-msg');
+ if(error)error.textContent=localize(message);
+}
+function radioValue(name){
+ const selected=form.querySelector('input[name="'+name+'"]:checked');
+ return selected?selected.value:'';
+}
+function fileError(input,required){
+ const file=input.files&&input.files[0];
+ if(!file)return required?'Please choose a file.':'';
+ if(file.size>5*1024*1024)return 'File must be 5 MB or smaller.';
+ if(!/\.(pdf|jpe?g|png)$/i.test(file.name))return 'Choose a PDF, JPG, or PNG file.';
+ return '';
+}
+function validateStep(step){
+ const fieldset=form.querySelector('.form-step[data-step="'+step+'"]');
+ fieldset.querySelectorAll('.field').forEach(clearError);
+ let firstInvalid=null;
+ function fail(input,message){
+  setError(fieldOf(input),message);
+  if(!firstInvalid)firstInvalid=input;
+ }
+ if(step===1){
+  if(!$('reg-course').value)fail($('reg-course'),'Please select a primary course.');
+  if($('reg-course2').value&&$('reg-course2').value===$('reg-course').value)fail($('reg-course2'),'Choose a different second course.');
+ }
+ if(step===2){
+  if($('reg-name').value.trim().length<3)fail($('reg-name'),'Enter your full name (at least 3 characters).');
+  if(!/^(\+251|0)?9\d{8}$/.test($('reg-phone').value.replace(/\s/g,'')))fail($('reg-phone'),'Enter a valid phone number.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('reg-email').value.trim()))fail($('reg-email'),'Enter a valid email address.');
+  if(!$('reg-city').value.trim())fail($('reg-city'),'Enter your city or address.');
+ }
+ if(step===3){
+  if(!$('reg-education').value)fail($('reg-education'),'Please select your education level.');
+  if(!radioValue('experience')){
+   const group=fieldset.querySelector('[role="radiogroup"]');
+   setError(fieldOf(group),'Please choose an experience level.');
+   if(!firstInvalid)firstInvalid=group.querySelector('input');
+  }
+  const portfolio=$('reg-portfolio');
+  if(portfolio.value.trim()&&!/^https?:\/\/.+\..+/.test(portfolio.value.trim()))fail(portfolio,'Enter a full link starting with http:// or https://.');
+ }
+ if(step===4){
+  if(!radioValue('schedule')){
+   const group=fieldset.querySelector('[role="radiogroup"]');
+   setError(fieldOf(group),'Please choose a preferred schedule.');
+   if(!firstInvalid)firstInvalid=group.querySelector('input');
+  }
+  if(!$('reg-intake').value)fail($('reg-intake'),'Please choose an intake.');
+ }
+ if(step===5){
+  ['reg-id','reg-cert','reg-work'].forEach(id=>{
+   const input=$(id);
+   const message=fileError(input,id==='reg-id');
+   if(message)fail(input,message);
+  });
+ }
+ if(step===6&&!$('reg-terms').checked){
+  const checkbox=$('reg-terms');
+  setError(fieldOf(checkbox),'Please confirm the details and local-only submission status.');
+  firstInvalid=checkbox;
+ }
+ if(firstInvalid)firstInvalid.focus();
+ return !firstInvalid;
+}
+function value(id){return $(id).value.trim()||'—'}
+function fileNames(){
+ return ['reg-id','reg-cert','reg-work'].flatMap(id=>[...$(id).files].map(file=>file.name));
+}
+function setReview(id,text){$(id).textContent=localize(text||'—')}
+function buildReview(){
+ setReview('rev-course',value('reg-course'));
+ setReview('rev-course2',value('reg-course2'));
+ setReview('rev-name',value('reg-name'));
+ setReview('rev-dob',value('reg-dob'));
+ setReview('rev-gender',value('reg-gender'));
+ setReview('rev-phone',value('reg-phone'));
+ setReview('rev-email',value('reg-email'));
+ setReview('rev-city',value('reg-city'));
+ setReview('rev-education',value('reg-education'));
+ setReview('rev-experience',radioValue('experience'));
+ setReview('rev-schedule',radioValue('schedule'));
+ setReview('rev-intake',value('reg-intake'));
+ setReview('rev-interests',value('reg-interests'));
+ setReview('rev-portfolio',value('reg-portfolio'));
+ setReview('rev-docs',fileNames().join(', '));
+}
+form.addEventListener('input',event=>clearError(fieldOf(event.target)));
+form.addEventListener('change',event=>clearError(fieldOf(event.target)));
+nextBtn.addEventListener('click',()=>{
+ if(validateStep(currentStep))showStep(Math.min(currentStep+1,steps.length));
+});
+backBtn.addEventListener('click',()=>showStep(Math.max(currentStep-1,1)));
+form.addEventListener('submit',event=>{
+ event.preventDefault();
+ if(!validateStep(steps.length))return;
+ const random=new Uint32Array(1);
+ if(window.crypto&&window.crypto.getRandomValues)window.crypto.getRandomValues(random);
+ else random[0]=Math.floor(Math.random()*0xffffffff);
+ const reference='TFC-DRAFT-'+new Date().getFullYear()+'-'+String(random[0]%1000000).padStart(6,'0');
+ $('conf-regno').textContent=reference;
+ setReview('conf-course',value('reg-course'));
+ setReview('conf-course2',value('reg-course2'));
+ setReview('conf-name',value('reg-name'));
+ setReview('conf-email',value('reg-email'));
+ setReview('conf-phone',value('reg-phone'));
+ setReview('conf-city',value('reg-city'));
+ setReview('conf-schedule',radioValue('schedule'));
+ setReview('conf-intake',value('reg-intake'));
+ form.hidden=true;
+ confirmation.hidden=false;
+ $('conf-title').focus();
+});
+$('print-btn').addEventListener('click',()=>window.print());
+</script>
+<script>
+const pageViews=[...document.querySelectorAll('[data-page-view]')];
+const pageNames=new Set(pageViews.map(view=>view.dataset.pageView));
+const primaryNav=$('primary-nav');
+const menuToggle=$('mobile-menu-toggle');
+function closeMobileNav(){
+ primaryNav.classList.remove('is-open');
+ menuToggle.setAttribute('aria-expanded','false');
+ menuToggle.setAttribute('aria-label',localize('Open navigation'));
+}
+menuToggle.addEventListener('click',()=>{
+ const open=menuToggle.getAttribute('aria-expanded')!=='true';
+ primaryNav.classList.toggle('is-open',open);
+ menuToggle.setAttribute('aria-expanded',String(open));
+ menuToggle.setAttribute('aria-label',localize(open?'Close navigation':'Open navigation'));
+});
+primaryNav.addEventListener('click',event=>{
+ if(event.target.closest('a'))closeMobileNav();
+});
+document.addEventListener('click',event=>{
+ if(!primaryNav.contains(event.target)&&!menuToggle.contains(event.target))closeMobileNav();
+});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&menuToggle.getAttribute('aria-expanded')==='true'){
+  closeMobileNav();
+  menuToggle.focus();
+ }
+});
+window.addEventListener('resize',()=>{if(window.innerWidth>900)closeMobileNav()});
+function renderRoute(){
+ const requested=location.hash.slice(1);
+ const current=pageNames.has(requested)?requested:'home';
+ closeMobileNav();
+ pageViews.forEach(view=>{view.hidden=view.dataset.pageView!==current});
+ document.querySelectorAll('header .links a').forEach(link=>{
+  if(link.closest('.mobile-nav-cta')){link.removeAttribute('aria-current');return}
+  if(link.getAttribute('href')==='#'+current)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ });
+ if(pageNames.has(requested))window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',renderRoute);
+document.addEventListener('click',event=>{
+ const restart=event.target.closest('a[data-restart-enrollment]');
+ if(!restart)return;
+ event.preventDefault();
+ form.reset();
+ form.hidden=false;
+ confirmation.hidden=true;
+ form.querySelectorAll('.field').forEach(clearError);
+ showStep(1);
+ if(location.hash!=='#admission')location.hash='#admission';
+ window.scrollTo(0,0);
+});
+renderRoute();
+</script>
+</body>
+</html>
